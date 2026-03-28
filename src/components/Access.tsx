@@ -1,9 +1,22 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { MapPin } from "lucide-react";
+import { GOOGLE_MAPS_SEARCH_URL } from "@/lib/constants";
 
-const MAP_EMBED =
-  "https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA&output=embed";
+const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(
+  "福岡県福岡市中央区天神1-2-3"
+)}&output=embed`;
+
+const hoursRows: { day: string; time: string; closed?: boolean }[] = [
+  { day: "月", time: "10:00 - 20:00" },
+  { day: "火", time: "10:00 - 20:00" },
+  { day: "水", time: "定休日", closed: true },
+  { day: "木", time: "10:00 - 20:00" },
+  { day: "金", time: "10:00 - 20:00" },
+  { day: "土", time: "9:00 - 19:00" },
+  { day: "日・祝", time: "9:00 - 19:00" },
+];
 
 export function Access() {
   return (
@@ -25,44 +38,60 @@ export function Access() {
 
         <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="space-y-8">
-            <div className="overflow-hidden rounded-xl border border-text-sub/10 bg-card-bg p-6 shadow-[0_2px_20px_rgba(0,0,0,0.06)]">
-              <h3 className="text-sm font-semibold text-accent-green">
+            <div
+              className="rounded-xl bg-card-bg p-8 shadow-[0_2px_20px_rgba(0,0,0,0.06)]"
+              style={{ padding: 32 }}
+            >
+              <h3 className="mb-4 text-[1.2rem] font-bold text-text-main">
                 営業時間
               </h3>
-              <table className="mt-4 w-full text-sm">
-                <tbody className="divide-y divide-text-sub/10">
-                  <tr>
-                    <th className="py-2 text-left font-normal text-text-sub">
-                      平日
-                    </th>
-                    <td className="py-2 text-right text-text-main">
-                      10:00 – 20:00
-                    </td>
-                  </tr>
-                  <tr>
-                    <th className="py-2 text-left font-normal text-text-sub">
-                      土日祝
-                    </th>
-                    <td className="py-2 text-right text-text-main">
-                      9:00 – 19:00
-                    </td>
-                  </tr>
-                  <tr>
-                    <th className="py-2 text-left font-normal text-text-sub">
-                      定休日
-                    </th>
-                    <td className="py-2 text-right font-medium text-text-main">
-                      毎週水曜日
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+              <div className="overflow-hidden rounded-lg">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="text-left text-text-sub">
+                      <th className="pb-3 pr-4 font-medium">曜日</th>
+                      <th className="pb-3 font-medium">時間</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {hoursRows.map((row, i) => (
+                      <tr
+                        key={row.day}
+                        className={
+                          i % 2 === 1 ? "bg-[rgba(107,123,58,0.06)]" : ""
+                        }
+                      >
+                        <td className="py-3 pr-4 text-text-main">{row.day}</td>
+                        <td
+                          className={`py-3 ${
+                            row.closed
+                              ? "font-bold text-accent-terra"
+                              : "text-text-main"
+                          }`}
+                        >
+                          {row.time}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-4 text-[0.85rem] text-text-sub">
+                ※ 祝日は日曜日の営業時間に準じます
+              </p>
             </div>
 
             <div>
               <h3 className="text-sm font-semibold text-accent-green">住所</h3>
-              <p className="mt-2 leading-relaxed text-text-main">
-                〒100-0000 東京都〇〇区△△1-2-3 〇〇ビル1F（デモ用）
+              <p className="mt-2 leading-relaxed">
+                <a
+                  href={GOOGLE_MAPS_SEARCH_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="border-b border-dashed border-text-sub text-text-main transition-colors hover:border-accent-green hover:text-accent-green"
+                >
+                  〒810-0001 福岡県福岡市中央区天神1-2-3 天神ビル1F
+                </a>
               </p>
             </div>
 
@@ -70,7 +99,7 @@ export function Access() {
               <h3 className="text-sm font-semibold text-accent-green">
                 お電話
               </h3>
-              <p className="mt-2 text-text-main">03-XXX-XXXX</p>
+              <p className="mt-2 text-text-main">092-XXX-XXXX</p>
             </div>
 
             <div>
@@ -78,23 +107,34 @@ export function Access() {
                 最寄駅・道順（想定）
               </h3>
               <p className="mt-2 leading-relaxed text-text-sub">
-                〇〇駅から徒歩5分。〇〇通り沿いを△△方面に進むと、右手にございます。
+                天神駅から徒歩5分。〇〇通り沿いを△△方面に進むと、右手にございます。
               </p>
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-text-sub/10 shadow-[0_2px_20px_rgba(0,0,0,0.06)]">
-            <div className="aspect-[4/3] w-full lg:aspect-auto lg:h-full lg:min-h-[420px]">
-              <iframe
-                title="店舗周辺の地図（Googleマップ・埋め込み）"
-                src={MAP_EMBED}
-                className="h-full min-h-[280px] w-full border-0 lg:min-h-full"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+          <div className="flex flex-col gap-4">
+            <div className="overflow-hidden rounded-xl shadow-[0_2px_20px_rgba(0,0,0,0.06)]">
+              <div className="h-[300px] overflow-hidden md:h-[400px]">
+                <iframe
+                  title="店舗周辺の地図（Googleマップ・埋め込み）"
+                  src={MAP_EMBED}
+                  className="h-full w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
             </div>
-            <p className="border-t border-text-sub/10 bg-card-bg px-4 py-3 text-xs text-text-sub">
-              ※地図は「東京都〇〇区」周辺を表示する埋め込みです（デモ用）。
+            <a
+              href={GOOGLE_MAPS_SEARCH_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-accent-green bg-transparent px-6 py-2.5 text-accent-green transition-colors duration-300 ease-in-out hover:bg-[rgba(107,123,58,0.08)]"
+            >
+              <MapPin size={16} aria-hidden />
+              <span>Google マップで開く</span>
+            </a>
+            <p className="text-xs text-text-sub">
+              ※地図は「福岡県福岡市中央区天神」周辺を表示する埋め込みです（デモ用）。
             </p>
           </div>
         </div>

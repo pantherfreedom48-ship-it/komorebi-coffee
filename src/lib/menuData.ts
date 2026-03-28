@@ -32,7 +32,7 @@ export const menuByCategory: Record<MenuCategory, MenuItem[]> = {
       price: 580,
       description: "旬の果物を使った炭酸ドリンク。見た目もかわいい",
       image:
-        "https://images.unsplash.com/photo-1546173159-9a0dde4ec4d5?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&h=600&fit=crop",
     },
     {
       id: "d4",
@@ -50,7 +50,7 @@ export const menuByCategory: Record<MenuCategory, MenuItem[]> = {
       price: 980,
       description: "日替わりキッシュにサラダとパンが付いたランチセット",
       image:
-        "https://images.unsplash.com/photo-1613844238771-8b06a7929b91?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1574484284002-952d92456975?w=600&h=600&fit=crop",
     },
     {
       id: "f2",
@@ -84,7 +84,7 @@ export const menuByCategory: Record<MenuCategory, MenuItem[]> = {
       price: 380,
       description: "クロテッドクリームとジャム付き",
       image:
-        "https://images.unsplash.com/photo-1587241321921-91a835f88262?w=600&h=600&fit=crop",
+        "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&h=600&fit=crop",
     },
     {
       id: "s3",
